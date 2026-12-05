@@ -1,0 +1,23 @@
+{
+  "name": "mindstudy",
+  "version": "1.0.0",
+  "description": "MindStudy - Adaptive AI Learning Assistant (NXTFRONTIER AI Buildathon)",
+  "main": "server.js",
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "@supabase/supabase-js": "^2.49.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "officeparser": "^6.0.0"
+  }
+}

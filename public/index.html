@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindStudy — Learn Smarter. Grow Faster.</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/mindstudy-logo.svg" />
+
+  <!-- Typography: Quicksand, Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Quicksand:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Icons: Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <!-- Visual Analytics: Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <img
+          src="/assets/mindstudy-logo.svg"
+          alt="MindStudy Logo"
+          class="brand-logo-img"
+        />
+        <div class="brand-text">
+          <span class="brand-name">MindStudy</span>
+          <span class="brand-tagline">Learn Smarter. Grow Faster.</span>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Learning Hub</div>
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="dashboard">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="materials">
+          <i class="fa-solid fa-folder-open"></i>
+          <span>My Materials</span>
+        </button>
+        <button class="nav-item" data-view="tutor">
+          <i class="fa-solid fa-robot"></i>
+          <span>AI Tutor</span>
+        </button>
+        <button class="nav-item" data-view="quizzes">
+          <i class="fa-solid fa-clipboard-question"></i>
+          <span>Quizzes</span>
+        </button>
+        <button class="nav-item" data-view="analytics">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Analytics</span>
+        </button>
+        <button class="nav-item" data-view="learning-path">
+          <i class="fa-solid fa-route"></i>
+          <span>Learning Path</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-cycle-card">
+        <div class="cycle-title">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>Adaptive Cycle</span>
+        </div>
+        <div class="cycle-steps">
+          <span>Upload</span>
+          <i class="fa-solid fa-arrow-right"></i>
+          <span>Ask</span>
+          <i class="fa-solid fa-arrow-right"></i>
+          <span>Quiz</span>
+          <i class="fa-solid fa-arrow-right"></i>
+          <span>Master</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggleBtn" class="menu-toggle" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h1 id="pageTitle" class="page-title">Dashboard</h1>
+            <p id="pageSubtitle" class="page-subtitle">
+              Your personalized adaptive learning overview
+            </p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="stage-pill">
+            <span class="pulse-dot"></span>
+            Adaptive AI Engine
+          </span>
+          <div class="user-badge">
+            <div class="avatar" id="userAvatar">S</div>
+            <span id="userDisplayName">Student</span>
+            <button id="logoutBtn" class="btn btn-secondary btn-sm hidden" type="button" title="Sign Out">
+              <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Views -->
+      <main class="content">
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard" class="view active">
+          <!-- Preview Notice Banner (auto-hides once real quizzes are completed) -->
+          <div class="notice-banner" id="demoBanner">
+            <i class="fa-solid fa-circle-info"></i>
+            <div>
+              <strong>Starter Preview:</strong> Upload your study materials and complete your first quiz to replace these starter sample metrics with your real adaptive performance data.
+            </div>
+          </div>
+
+          <!-- Welcome + Quick Actions Hero -->
+          <div class="welcome-card card hero-gradient-card">
+            <div class="hero-content-col">
+              <div class="hero-copy">
+                <span class="hero-eyebrow"><i class="fa-solid fa-sparkles"></i> Personalized AI Workspace</span>
+                <h2 id="welcomeHeading">Welcome back to MindStudy!</h2>
+                <p>
+                  Upload study materials, ask your RAG AI Tutor, take adaptive quizzes, and close knowledge gaps step by step.
+                </p>
+              </div>
+              <div class="quick-actions">
+                <button class="btn btn-hero-primary" data-jump="materials">
+                  <i class="fa-solid fa-cloud-arrow-up"></i> Upload Material
+                </button>
+                <button class="btn btn-hero-glass" data-jump="tutor">
+                  <i class="fa-solid fa-comments"></i> Ask AI Tutor
+                </button>
+                <button class="btn btn-hero-glass" data-jump="quizzes">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Quiz
+                </button>
+                <button class="btn btn-hero-glass" data-jump="learning-path">
+                  <i class="fa-solid fa-compass"></i> Learning Path
+                </button>
+              </div>
+            </div>
+            <div class="hero-illustration-wrap">
+              <img
+                src="/assets/kawaii-study-hero.svg"
+                alt="MindStudy AI Learning Companion"
+                class="hero-kawaii-img"
+              />
+            </div>
+          </div>
+
+          <!-- 4 Learning Stat Cards -->
+          <div class="stats-grid">
+            <div class="stat-card card">
+              <div class="stat-icon violet">
+                <i class="fa-solid fa-file-lines"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Uploaded Materials</span>
+                <strong class="stat-value" id="statMaterials">--</strong>
+              </div>
+            </div>
+
+            <div class="stat-card card">
+              <div class="stat-icon indigo">
+                <i class="fa-solid fa-clock"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Study Hours (Week)</span>
+                <strong class="stat-value" id="statHours">--</strong>
+              </div>
+            </div>
+
+            <div class="stat-card card">
+              <div class="stat-icon emerald">
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Completed Quizzes</span>
+                <strong class="stat-value" id="statQuizzes">--</strong>
+              </div>
+            </div>
+
+            <div class="stat-card card">
+              <div class="stat-icon amber">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Average Quiz Score</span>
+                <strong class="stat-value" id="statAvgScore">--</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts & Knowledge Overview -->
+          <div class="dashboard-grid">
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3>Weekly Learning Progress</h3>
+                <span class="badge-muted">Progress</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="weeklyProgressChart"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Knowledge Overview</h3>
+                <span class="badge-muted">Topic Mastery</span>
+              </div>
+              <div id="topicMasteryList" class="mastery-list">
+                <!-- Populated dynamically from /api/dashboard -->
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Learning Insights -->
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-sparkles text-violet"></i> AI Learning Insights</h3>
+              <span class="badge-muted">Personalized</span>
+            </div>
+            <div id="aiInsightsList" class="insights-grid">
+              <!-- Populated dynamically from /api/dashboard -->
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: MY MATERIALS (Day 2 Live Feature) -->
+        <section id="view-materials" class="view">
+          <div class="materials-upload-grid">
+            <!-- File Upload Card -->
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-cloud-arrow-up text-violet"></i> Upload Study Material</h3>
+                <span class="badge-muted">PDF, PPTX, TXT, Images (OCR)</span>
+              </div>
+
+              <form id="uploadMaterialForm" class="stack-form">
+                <div class="form-group">
+                  <label for="uploadSubject">Subject (optional — AI detects if blank)</label>
+                  <input
+                    type="text"
+                    id="uploadSubject"
+                    placeholder="e.g., Data Structures, Organic Chemistry"
+                  />
+                </div>
+
+                <label for="materialFileInput" class="dropzone" id="dropzone">
+                  <input
+                    type="file"
+                    id="materialFileInput"
+                    accept=".pdf,.pptx,.txt,.md,.png,.jpg,.jpeg,.webp"
+                    hidden
+                  />
+                  <i class="fa-solid fa-file-circle-plus dropzone-icon"></i>
+                  <strong id="dropzoneTitle">Click to choose a file or drag &amp; drop</strong>
+                  <span id="dropzoneSub">Supports PDF, PPTX, TXT/MD, and handwritten note photos (max 15 MB)</span>
+                </label>
+
+                <button type="submit" class="btn btn-primary" id="uploadSubmitBtn">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Upload, Extract &amp; Index
+                </button>
+              </form>
+            </div>
+
+            <!-- Typed Notes Card -->
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-pen-to-square text-violet"></i> Type or Paste Notes</h3>
+                <span class="badge-muted">Direct Text Input</span>
+              </div>
+
+              <form id="typedNoteForm" class="stack-form">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="noteTitle">Note Title</label>
+                    <input
+                      type="text"
+                      id="noteTitle"
+                      placeholder="e.g., Linked Lists & Pointers"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="noteSubject">Subject (optional)</label>
+                    <input
+                      type="text"
+                      id="noteSubject"
+                      placeholder="e.g., Data Structures"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="noteContent">Study Notes Content</label>
+                  <textarea
+                    id="noteContent"
+                    rows="5"
+                    placeholder="Paste lecture notes, definitions, or key concepts here..."
+                    required
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-secondary" id="noteSubmitBtn">
+                  <i class="fa-solid fa-floppy-disk"></i> Save &amp; Analyze Notes
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Processing Feedback Banner -->
+          <div id="materialsFeedback" class="feedback-banner hidden"></div>
+
+          <!-- Materials Library -->
+          <div class="card">
+            <div class="card-header materials-header">
+              <div>
+                <h3><i class="fa-solid fa-folder-open text-violet"></i> Uploaded Library</h3>
+              </div>
+              <div class="filter-bar">
+                <label for="subjectFilter">Subject:</label>
+                <select id="subjectFilter">
+                  <option value="All">All Subjects</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="materialsList" class="materials-list">
+              <!-- Populated dynamically from GET /api/materials -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Extracted Text Modal -->
+        <div id="materialModal" class="modal-backdrop hidden" aria-hidden="true">
+          <div class="modal-card">
+            <div class="modal-header">
+              <div>
+                <h3 id="modalTitle">Material Details</h3>
+                <p id="modalMeta" class="modal-meta"></p>
+              </div>
+              <button id="closeModalBtn" class="icon-btn" aria-label="Close modal">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <div class="modal-body">
+              <div id="modalTopics" class="topic-chips"></div>
+              <pre id="modalExtractedText" class="extracted-preview"></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 3: AI TUTOR (Day 3 Live Feature) -->
+        <section id="view-tutor" class="view">
+          <div class="card tutor-shell">
+            <!-- Tutor Controls Header -->
+            <div class="tutor-toolbar">
+              <div class="tutor-toolbar-left">
+                <span class="rag-pill" id="tutorRagBadge">
+                  <i class="fa-solid fa-database"></i> Checking indexed notes...
+                </span>
+              </div>
+
+              <div class="tutor-toolbar-right">
+                <select id="tutorSubjectSelect" title="Focus on a subject">
+                  <option value="All">All Materials</option>
+                </select>
+                <select id="tutorModeSelect" title="Explanation style">
+                  <option value="default">Standard Answer</option>
+                  <option value="simple">Explain Simply</option>
+                  <option value="steps">Step-by-Step</option>
+                  <option value="summarize">Summarize Topic</option>
+                  <option value="examples">Give Examples</option>
+                </select>
+                <button id="clearTutorBtn" class="btn btn-secondary" type="button">
+                  <i class="fa-regular fa-trash-can"></i> New Chat
+                </button>
+              </div>
+            </div>
+
+            <!-- Chat Messages Feed -->
+            <div id="tutorMessages" class="tutor-messages">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Feedback / Error Banner -->
+            <div id="tutorErrorBanner" class="feedback-banner error hidden"></div>
+
+            <!-- Chat Input Form -->
+            <form id="tutorForm" class="tutor-composer">
+              <textarea
+                id="tutorInput"
+                rows="2"
+                placeholder="Ask a question about your uploaded notes (Press Enter to send, Shift+Enter for new line)..."
+                required
+              ></textarea>
+              <button id="tutorSendBtn" type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-paper-plane"></i> Ask Tutor
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- VIEW 4: QUIZZES (Day 4 Live Feature) -->
+        <section id="view-quizzes" class="view">
+          <!-- Quiz Generator Setup Card -->
+          <div id="quizSetupCard" class="card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-wand-magic-sparkles text-violet"></i> Generate Adaptive Quiz</h3>
+              <span class="badge-muted">Powered by Your Study Materials</span>
+            </div>
+
+            <form id="quizGenerateForm" class="stack-form">
+              <div class="quiz-config-grid">
+                <div class="form-group">
+                  <label for="quizSubjectSelect">Subject</label>
+                  <select id="quizSubjectSelect">
+                    <option value="All">All Uploaded Subjects</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="quizTopicSelect">Topic</label>
+                  <select id="quizTopicSelect">
+                    <option value="All">All Topics</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="quizDifficultySelect">Difficulty</label>
+                  <select id="quizDifficultySelect">
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate" selected>Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="quizCountSelect">Questions</label>
+                  <select id="quizCountSelect">
+                    <option value="3">3 Questions</option>
+                    <option value="5" selected>5 Questions</option>
+                    <option value="8">8 Questions</option>
+                    <option value="10">10 Questions</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Question Types</label>
+                <div class="type-checkboxes">
+                  <label class="checkbox-pill">
+                    <input type="checkbox" name="quizType" value="mcq" checked />
+                    <span>Multiple Choice</span>
+                  </label>
+                  <label class="checkbox-pill">
+                    <input type="checkbox" name="quizType" value="true_false" checked />
+                    <span>True / False</span>
+                  </label>
+                  <label class="checkbox-pill">
+                    <input type="checkbox" name="quizType" value="short_answer" />
+                    <span>Short Answer</span>
+                  </label>
+                  <label class="checkbox-pill">
+                    <input type="checkbox" name="quizType" value="concept" />
+                    <span>Concept-Based</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="quiz-generate-actions">
+                <button type="submit" id="generateQuizBtn" class="btn btn-primary">
+                  <i class="fa-solid fa-bolt"></i> Generate Quiz
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div id="quizFeedback" class="feedback-banner hidden"></div>
+
+          <!-- Active Quiz Attempt Card -->
+          <div id="quizAttemptCard" class="card hidden">
+            <div class="card-header">
+              <div>
+                <h3 id="activeQuizTitle">Quiz</h3>
+                <p id="activeQuizMeta" class="page-subtitle"></p>
+              </div>
+              <span class="stage-pill" id="activeQuizProgress">0 / 0 answered</span>
+            </div>
+
+            <form id="quizAttemptForm" class="quiz-questions-list">
+              <!-- Questions injected dynamically -->
+            </form>
+
+            <div class="quiz-submit-bar">
+              <button type="button" id="cancelQuizBtn" class="btn btn-secondary">
+                <i class="fa-solid fa-arrow-left"></i> Back
+              </button>
+              <button type="submit" form="quizAttemptForm" id="submitQuizBtn" class="btn btn-primary">
+                <i class="fa-solid fa-paper-plane"></i> Submit Answers
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiz Evaluation Results Card -->
+          <div id="quizResultsCard" class="card hidden">
+            <div class="results-hero" id="resultsHero">
+              <!-- Score summary injected dynamically -->
+            </div>
+
+            <div class="results-section">
+              <h4>Topic-Wise Performance</h4>
+              <div id="resultsTopicBreakdown" class="topic-breakdown-grid"></div>
+            </div>
+
+            <div class="results-section">
+              <h4>Question Review &amp; Explanations</h4>
+              <div id="resultsReviewList" class="quiz-review-list"></div>
+            </div>
+
+            <div class="quiz-submit-bar">
+              <button type="button" id="newQuizAfterResultBtn" class="btn btn-primary">
+                <i class="fa-solid fa-rotate-right"></i> Generate Another Quiz
+              </button>
+            </div>
+          </div>
+
+          <!-- Recent Quiz History Card -->
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-clock-rotate-left text-violet"></i> Recent Quiz History</h3>
+              <span class="badge-muted">Stored Attempts</span>
+            </div>
+            <div id="quizHistoryList" class="quiz-history-list">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: ANALYTICS (Day 5 Live Feature) -->
+        <section id="view-analytics" class="view">
+          <div id="analyticsEmptyBanner" class="notice-banner hidden">
+            <i class="fa-solid fa-circle-info"></i>
+            <div>
+              No quiz attempts recorded yet. Complete at least one quiz in <strong>Quizzes</strong> to see real topic mastery, score trends, and recurring mistakes here!
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card card">
+              <div class="stat-icon violet"><i class="fa-solid fa-award"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Overall Average</span>
+                <strong class="stat-value" id="anaAvgScore">0%</strong>
+              </div>
+            </div>
+            <div class="stat-card card">
+              <div class="stat-icon indigo"><i class="fa-solid fa-clipboard-check"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Quizzes Completed</span>
+                <strong class="stat-value" id="anaTotalQuizzes">0</strong>
+              </div>
+            </div>
+            <div class="stat-card card">
+              <div class="stat-icon emerald"><i class="fa-solid fa-circle-check"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Strong Topics</span>
+                <strong class="stat-value" id="anaStrongCount">0</strong>
+              </div>
+            </div>
+            <div class="stat-card card">
+              <div class="stat-icon amber"><i class="fa-solid fa-triangle-exclamation"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Weak Topics / Gaps</span>
+                <strong class="stat-value" id="anaWeakCount">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>Topic-Wise Performance</h3>
+                <span class="badge-muted">Mastery %</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="analyticsTopicChart"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Quiz Score Trend</h3>
+                <span class="badge-muted">Over Time</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="analyticsTrendChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="analytics-tiers-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-circle-check" style="color: var(--success);"></i> Strong Concepts</h3>
+                <span class="badge-muted">80%+</span>
+              </div>
+              <div id="anaStrongList" class="tier-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-circle-half-stroke" style="color: var(--warning);"></i> Average Concepts</h3>
+                <span class="badge-muted">55–79%</span>
+              </div>
+              <div id="anaAverageList" class="tier-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-circle-exclamation" style="color: var(--danger);"></i> Weak Concepts</h3>
+                <span class="badge-muted">&lt; 55%</span>
+              </div>
+              <div id="anaWeakList" class="tier-list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-rotate text-violet"></i> Recurring Mistakes &amp; Revision Alerts</h3>
+              <span class="badge-muted">Knowledge Gap Detection</span>
+            </div>
+            <div id="anaMistakesList" class="quiz-history-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: LEARNING PATH (Day 5 Live Feature) -->
+        <section id="view-learning-path" class="view">
+          <div class="card lp-summary-card">
+            <div class="lp-summary-top">
+              <div>
+                <span class="day-badge">Adaptive Roadmap • Updates After Every Quiz</span>
+                <h2 id="lpHeadline">Loading your personalized study roadmap...</h2>
+                <p id="lpRevisionAdvice" class="page-subtitle"></p>
+              </div>
+              <button id="regeneratePathBtn" class="btn btn-primary" type="button">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Refresh Learning Path
+              </button>
+            </div>
+
+            <div class="lp-progress-wrap">
+              <div class="mastery-top">
+                <span>Roadmap Completion</span>
+                <strong id="lpProgressText">0 / 0 completed (0%)</strong>
+              </div>
+              <div class="progress-track">
+                <div id="lpProgressFill" class="progress-fill strong" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div id="lpPrerequisitesBox" class="prereq-alerts hidden"></div>
+          </div>
+
+          <div id="lpFeedback" class="feedback-banner hidden"></div>
+
+          <div id="lpStepsList" class="lp-steps-list">
+            <!-- Roadmap steps injected dynamically -->
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Supabase Auth Modal (shown automatically when Supabase Auth is active & user is signed out) -->
+  <div id="authModal" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-card auth-modal-card">
+      <div class="auth-header">
+        <img
+          src="/assets/mindstudy-logo.svg"
+          alt="MindStudy Logo"
+          class="brand-logo-img auth-logo-img"
+        />
+        <div>
+          <h2>Welcome to MindStudy</h2>
+          <p class="page-subtitle">Sign in to save your notes, quizzes, and adaptive learning path</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="login">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-tab="signup">Create Account</button>
+      </div>
+
+      <div id="authFeedback" class="feedback-banner hidden"></div>
+
+      <form id="authForm" class="stack-form">
+        <div class="form-group hidden" id="authNameGroup">
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName" placeholder="e.g., Alex Morgan" />
+        </div>
+        <div class="form-group">
+          <label for="authEmail">Email</label>
+          <input type="email" id="authEmail" placeholder="student@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" placeholder="At least 6 characters" required minlength="6" />
+        </div>
+        <button type="submit" id="authSubmitBtn" class="btn btn-primary">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Environment secrets (NEVER commit .env to GitHub!)
+.env
+
+# Uploaded study materials & temporary local JSON data (migrated to Supabase on Day 6)
+uploads/
+data/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vercel/
